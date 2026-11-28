@@ -39,6 +39,20 @@ python3 agent.py
 
 Then enter a company name and a role, for example "Chainguard" and "Customer Success Manager".
 
+## Running it from my Mac
+
+I set up two shortcuts on my MacBook so I never have to log in to the Pi by hand. An SSH key handles login, so there's no password prompt.
+
+Add these to `~/.zshrc` on the Mac, using your own username and hostname:
+
+```
+alias brief="ssh -t tom@piagent.local 'bash -ic \"cd ~/research-agent && venv/bin/python agent.py\"'"
+alias getbriefs="scp 'tom@piagent.local:research-agent/*-brief.md' ~/briefs/"
+```
+
+- `brief` connects to the Pi over SSH and starts the agent. `-t` lets you answer the prompts, and `bash -ic` loads the API key from the Pi's environment.
+- `getbriefs` copies every saved brief from the Pi into `~/briefs` on the Mac.
+
 ## Limitations
 
 The brief is a first draft. Facts from web searches can differ between runs, so check key details before relying on them.
